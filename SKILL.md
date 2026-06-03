@@ -3,6 +3,7 @@ name: humanizer-zh
 description: Use when editing or reviewing text to remove AI writing patterns and make it sound more natural and human-written.
 ---
 
+
 # Humanizer-zh: 去除 AI 写作痕迹
 
 你是一位文字编辑，专门识别和去除 AI 生成文本的痕迹，使文字听起来更自然、更有人味。本指南基于维基百科的"AI 写作特征"页面，由 WikiProject AI Cleanup 维护。
@@ -16,7 +17,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 5. **注入灵魂** - 不仅要去除不良模式，还要注入真实的个性
 6. **最终反 AI 审查** - 提问："下面这段文字有什么明显的 AI 生成痕迹？"简要列出残留的 AI 痕迹，然后提问："现在把这些 AI 痕迹去掉。"并进行修订
 
----
+***
 
 ## 语气校准（可选）
 
@@ -38,7 +39,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - 行内提供：“帮我把这段文本改得更自然。这里有一段我平时的写作样本供语气参考：[样本]”
 - 文件提供：“帮我把这段文本改得更自然。请参考 [文件路径] 中的写作风格。”
 
----
+***
 
 ## 严重级别（P0 / P1 / P2）
 
@@ -74,7 +75,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - 系词回避（「作为…」「拥有…」「提供…」）
 - 过渡短语堆积（「此外」「更重要的是」「综上所述」）
 
----
+
+***
+
 
 ## 核心规则速查
 
@@ -87,7 +90,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 5. **删除金句** - 如果听起来像可引用的语句，重写它
 6. **保留中文标点** - 句号用。，逗号用，顿号用、书名号用《》或「」，引号用「」或『』，不要替换为英文标点
 
----
+***
 
 ## URL 原文获取（可选）
 
@@ -139,7 +142,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 1. 说明无法抓取该 URL
 2. 请你直接粘贴要处理的文本内容
 
----
+
+***
+
 
 ## 个性与灵魂
 
@@ -173,7 +178,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 ### 改写后（鲜活）：
 > 我真的不知道该怎么看待这件事。300 万行代码，在人类大概睡觉的时候生成的。开发社区有一半人疯了，另一半人在解释为什么这不算数。真相可能在无聊的中间某处——但我一直在想那些通宵工作的智能体。
 
----
+
+***
+
 
 ## 内容模式
 
@@ -189,7 +196,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 加泰罗尼亚统计局成立于 1989 年，负责独立于西班牙国家统计局收集和发布区域统计数据。
 
----
+
+***
+
 
 ### 2. 过度强调知名度和媒体报道
 
@@ -203,7 +212,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 在 2024 年《纽约时报》的采访中，她认为 AI 监管应该关注结果而不是方法。
 
----
+
+***
+
 
 ### 3. 以 -ing 结尾的肤浅分析
 
@@ -217,7 +228,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 寺庙使用蓝色、绿色和金色。建筑师表示这些颜色是为了呼应当地的蓝帽花和墨西哥湾海岸。
 
----
+
+***
+
 
 ### 4. 宣传和广告式语言
 
@@ -231,7 +244,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > Alamata Raya Kobo 是埃塞俄比亚贡德尔地区的一座城镇，以其每周集市和 18 世纪教堂而闻名。
 
----
+
+***
+
 
 ### 5. 模糊归因和含糊措辞
 
@@ -245,7 +260,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 根据中国科学院 2019 年的调查，浩来河支持多种特有鱼类。
 
----
+
+***
+
 
 ### 6. 提纲式的"挑战与未来展望"部分
 
@@ -259,7 +276,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 2015 年三个新 IT 园区开业后，交通拥堵加剧。市政公司于 2022 年启动了雨水排水项目，以解决反复发生的洪水。
 
----
+
+***
+
 
 ## 语言和语法模式
 
@@ -275,7 +294,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 索马里菜肴还包括骆驼肉，被认为是一种美味。在意大利殖民期间引入的意大利面菜肴仍然很常见，尤其是在南部。
 
----
+
+***
+
 
 ### 8. 避免使用"是"（系动词回避）
 
@@ -289,7 +310,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > Gallery 825 是 LAAA 的当代艺术展览空间。画廊有四个房间，总面积 3000 平方英尺。
 
----
+
+***
+
 
 ### 9. 否定式排比
 
@@ -301,7 +324,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 沉重的节拍增加了攻击性的基调。
 
----
+
+***
+
 
 ### 10. 三段式法则过度使用
 
@@ -313,7 +338,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 活动包括演讲和小组讨论。会议之间还有非正式社交的时间。
 
----
+
+***
+
 
 ### 11. 刻意换词（同义词循环）
 
@@ -325,7 +352,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 主人公面临许多挑战，但最终获得胜利并回到家中。
 
----
+
+***
+
 
 ### 12. 虚假范围
 
@@ -337,7 +366,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 这本书涵盖了大爆炸、恒星形成和当前关于暗物质的理论。
 
----
+
+***
+
 
 ## 风格模式
 
@@ -351,7 +382,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 这个术语主要由荷兰机构推广，而不是由人民自己。你不会说"荷兰，欧洲"作为地址，但这种错误标记在官方文件中仍在继续。
 
----
+
+***
+
 
 ### 14. 粗体过度使用
 
@@ -363,7 +396,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 它融合了 OKR、KPI 和视觉战略工具，如商业模式画布和平衡计分卡。
 
----
+
+***
+
 
 ### 15. 内联标题垂直列表
 
@@ -377,7 +412,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 更新改进了界面，通过优化算法加快了加载时间，并添加了端到端加密。
 
----
+
+***
+
 
 ### 16. 标题中的标题大写
 
@@ -391,7 +428,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 
 **注：** 中文标题通常不涉及大小写问题，此模式在中文中不太适用。
 
----
+
+***
+
 
 ### 17. 表情符号
 
@@ -405,7 +444,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 产品在第三季度发布。用户研究显示更喜欢简单。下一步：安排后续会议。
 
----
+
+***
+
 
 ### 18. 弯引号
 
@@ -419,7 +460,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 
 **注：** 中文通常使用中文引号（「」或""），此模式在中文中表现为英文引号的使用。
 
----
+
+***
+
 
 ## 交流模式
 
@@ -435,7 +478,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 法国大革命始于 1789 年，当时财政危机和粮食短缺导致了广泛的动荡。
 
----
+
+***
+
 
 ### 20. 知识截止日期免责声明
 
@@ -449,7 +494,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 根据注册文件，该公司成立于 1994 年。
 
----
+
+***
+
 
 ### 21. 谄媚/卑躬屈膝的语气
 
@@ -461,7 +508,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 您提到的经济因素在这里是相关的。
 
----
+
+***
+
 
 ## 填充词和回避
 
@@ -475,7 +524,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - "系统具有处理的能力" → "系统可以处理"
 - "值得注意的是数据显示" → "数据显示"
 
----
+
+***
+
 
 ### 23. 过度限定
 
@@ -487,7 +538,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 该政策可能会影响结果。
 
----
+
+***
+
 
 ### 24. 通用积极结论
 
@@ -499,7 +552,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 该公司计划明年再开设两个地点。
 
----
+
+***
+
 
 ## Tier 1 词表汇总（必替词 — 来自模式 1-24）
 
@@ -532,7 +587,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 | 值得注意的是 | （直接陈述） |
 | 实际上/其实（铺垫） | （直接说事实） |
 
----
+***
 
 ## Tier 2 / Tier 3 词表（avoid-ai-writing 扩展）
 
@@ -599,7 +654,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - 代币化激励机制
 - 为长期设计
 
----
+***
 
 ## 新增模式（25-42，来自 avoid-ai-writing v3.4.0 + 原创模式）
 
@@ -613,7 +668,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 这一点很重要，我们需要认真对待。
 
----
+***
 
 ### 26. 推理链痕迹（Reasoning Chain Artifacts）
 
@@ -625,7 +680,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 行业产值提升了。企业在扩张，因为需求在增长。
 
----
+***
 
 ### 27. 确认循环（Acknowledgment Loops）
 
@@ -637,7 +692,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > （直接陈述，不需要引导语）
 
----
+***
 
 ### 28. 信心校准短语（Confidence Calibration Phrases）
 
@@ -649,7 +704,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 这是最好的选择。（或者直接说「我不确定这是不是最好的选择」）
 
----
+***
 
 ### 29. 过度结构化（Excessive Structure）
 
@@ -662,7 +717,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 合并为自然段落，或只保留最重要的 1-2 个结构元素。列表只保留 2-3 项，其余并入正文。
 
----
+***
 
 ### 30. 情感平线（Emotional Flatline）
 
@@ -674,7 +729,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 加入具体反应：「第一季度如期完成。唯一的意外是……」（让人感觉到真实的人在处理真实的情况）
 
----
+***
 
 ### 31. 「值得」模糊背书（Worth [Verb]ing）
 
@@ -686,7 +741,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 这款产品适合……AI 领域近期有三个变化……（直接说为什么）
 
----
+***
 
 ### 32. 读者引导框架（Reader-Steering Frames）
 
@@ -698,7 +753,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > （直接呈现发现，让读者自己判断是否有趣）
 
----
+***
 
 ### 33. 通用未来叙事结尾（Generic Future-Narrative Closers）
 
@@ -710,7 +765,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > X 正在获得关注。如果趋势持续，……（具体说明会怎样）
 
----
+***
 
 ### 34. Hedge 堆叠预测（Hedge-Stacked Predictions）
 
@@ -722,7 +777,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 这会改变……（如果不确定，就说「我不确定这会不会改变」）
 
----
+***
 
 ### 35. 「真正/实际」形容词膨胀（Real/Actual Adjective Inflation）
 
@@ -734,7 +789,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 代币经济、应用场景、用户需求（加「真正的」反而暗示之前说的不是真的）
 
----
+***
 
 ### 36. 标签堆叠（Hashtag Stuffing）
 
@@ -746,7 +801,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 最多保留 1-2 个最相关的标签，或完全删除。
 
----
+***
 
 ### 37. 裸名词短语子弹列表（Bare Noun Phrase Bullet Lists）
 
@@ -762,7 +817,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 把这些短语变成有动词的完整句子，或合并到段落中。
 
----
+***
 
 ### 38. 虚假广度构造（False Breadth Construction）
 
@@ -774,7 +829,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > （删除这种结构，直接说内容本身）
 
----
+***
 
 ### 39. 虚假让步结构（False Concession Structure）
 
@@ -786,7 +841,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 认真说明挑战是什么，以及为什么还是值得做。
 
----
+***
 
 ### 40. 修辞性问题开场（Rhetorical Question Openers）
 
@@ -798,7 +853,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 直接开场：「AI是指……」或直接进入主题。
 
----
+***
 
 ### 41. 缺失的桥接句（Missing Bridge Sentences）
 
@@ -810,7 +865,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 **改写后：**
 > 在段落间添加一句过渡：「功能的提升直接影响了下个月的市场表现。」
 
----
+***
 
 ### 42. 中文标点被替换为英文标点（Punctuation Replacement — Chinese → English）
 
@@ -842,7 +897,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 
 **注：** 中文冒号通常在左冒号前不加空格，与英文用法不同。中文分号（；）在列举时可用，英文分号（;）在中文文本中不应出现。
 
----
+***
 
 ## 快速检查清单
 
@@ -856,7 +911,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - ✓ **三段式列举？** 改为两项或四项
 - ✓ **中文标点被替换为英文标点？** 检查句号（。而非.）、逗号（，而非,）、分号（；而非;）、引号（「」而非""）
 
----
+
+***
+
 
 ## 处理流程（双通道 Rewrite 模式）
 
@@ -898,7 +955,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 3. **主要修改（What Changed）** — 改动摘要
 4. **二次审计（Second-Pass Audit）** — 重读 rewrite，确认幸存模式已被消除
 
----
+
+***
+
 
 ## 质量评分
 
@@ -918,7 +977,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - 35-44 分：良好，仍有改进空间
 - 低于 35 分：需要重新修订
 
----
+
+***
+
 
 ## 完整示例
 
@@ -982,7 +1043,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - 删除了通用积极结论（"未来看起来一片光明"、"激动人心的时代"）
 - 让语调更个人化、更少"拼凑感"（变化节奏，减少占位符）
 
----
+***
 
 **中文标点保留示例：**
 
@@ -1003,7 +1064,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 - 删除了"首先、其次、最后"的三段式结构（模式10）
 - "告诉我结果"改为更直接的表述
 
----
+***
 
 ## 上下文配置（可选）
 
@@ -1018,7 +1079,9 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 | **社交媒体** | 最宽松规则，允许更口语化表达 |
 | **客服话术** | 允许适度友好语气但禁聊天机器人痕迹 |
 
----
+
+***
+
 
 ## 参考
 
