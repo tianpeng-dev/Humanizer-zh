@@ -328,7 +328,7 @@ description: Use when editing or reviewing text to remove AI writing patterns an
 > 他说"项目进展顺利"，但其他人不同意。
 
 **改写后：**
-> 他说"项目进展顺利"，但其他人不同意。
+> 他说「项目进展顺利」，但其他人不同意。
 
 **注：** 中文通常使用中文引号（「」或""），此模式在中文中表现为英文引号的使用。
 
