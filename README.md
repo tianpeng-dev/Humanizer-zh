@@ -238,8 +238,9 @@ git clone https://github.com/op7418/Humanizer-zh.git ~/.claude/skills/humanizer-
 
 **提示：** 这个工具不是为了"欺骗" AI 检测器，而是为了真正提升写作质量。最好的"去 AI 化"方法是让文字有真实的人类思考和声音。
 
-## Compatible Agents
+## 兼容的 AI 编码助手
 
-This skill works with:
-- [Claude Code](https://claude.com/product/claude-code)
-- [AdaL](https://sylph.ai/) - Self-evolving AI coding agent ([Docs](https://docs.sylph.ai/) | [GitHub](https://github.com/SylphAI-Inc/adal-cli))
+这个技能兼容以下工具：
+
+- [Claude Code](https://claude.com/product/claude-code) - Anthropic 官方 CLI
+- [AdaL](https://sylph.ai/adal) - 自进化 AI 编码助手，支持 Agent Skills 标准和 MCP（[文档](https://docs.sylph.ai) | [GitHub](https://github.com/SylphAI-Inc/adal-cli)）
