@@ -1,154 +1,198 @@
-# Humanizer-zh: AI 写作去痕工具（中文版）
+# Humanizer-zh
 
-> **声明：**
-> - 本项目的核心文件翻译自 [blader/humanizer](https://github.com/blader/humanizer/tree/main)
-> - 实用工具部分（核心规则、快速检查清单、质量评分）参考了 [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)
-> - 原项目基于维基百科的 [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) 指南
+中文 AI 写作去痕 Agent Skill。它用于识别并改写 AI 生成文本中常见的机械痕迹，让中文内容更自然、更像真人写作。
 
----
+本仓库是一个合并版：基于 `op7418/Humanizer-zh` 主线和当前 open PR 整理而成，采用模块化 `references/` 结构，并补入 42 种模式、二次审计、语气校准、URL 原文获取和中文标点保留规则。
 
-## 项目简介
+## 适用场景
 
-Humanizer-zh 是一个用于去除文本中 AI 生成痕迹的 Agent Skill，帮助你将 AI 生成的内容改写得更自然、更像人类书写的文本。
-
-本项目适用于：
-- 编辑和审阅 AI 生成的内容
-- 提升文章的人性化程度
-- 学习识别 AI 写作的常见模式
+- 润色 AI 生成的中文文章、说明文、邮件、报告和社媒文案
+- 检查文本是否有明显 AI 味
+- 按用户写作样本做语气校准
+- 处理公开 URL、GitHub raw 文档或 PDF 中的文本
+- 保留中文标点，避免中文内容被改成英文标点风格
 
 ## 安装
 
-### 方法一：通过 npx 一键安装（推荐）
+### npx 安装
 
 ```bash
-npx skills add https://github.com/op7418/Humanizer-zh.git
+npx skills add https://github.com/tianpeng-dev/Humanizer-zh.git
 ```
 
-这是最简单的安装方式，会自动将技能安装到正确的目录。
-
-### 方法二：通过 Git 克隆
+### Git 克隆
 
 ```bash
-# 克隆到 Claude Code 的 skills 目录
-git clone https://github.com/op7418/Humanizer-zh.git ~/.claude/skills/humanizer-zh
+git clone https://github.com/tianpeng-dev/Humanizer-zh.git ~/.claude/skills/humanizer-zh
 ```
 
-### 方法三：手动安装
+### 手动安装
 
-1. 下载本项目的 ZIP 文件或克隆到本地
-2. 将 `Humanizer-zh` 文件夹复制到 Claude Code 的 skills 目录：
-   - **macOS/Linux**: `~/.claude/skills/`
-   - **Windows**: `%USERPROFILE%\.claude\skills\`
+下载或克隆本仓库后，将整个 `Humanizer-zh` 文件夹放到 Agent 的 skills 目录中。常见路径：
 
-3. 确保文件夹结构如下：
-   ```
-   ~/.claude/skills/humanizer-zh/
-   ├── SKILL.md                        # 主文件（核心规则 + 流程）
-   ├── README.md                       # 说明文档
-   └── references/                     # 按需加载的参考文件
-       ├── content-patterns.md         # 模式 1-6：内容层面
-       ├── language-patterns.md        # 模式 7-12：语言/语法层面
-       ├── style-patterns.md           # 模式 13-18：风格/排版层面
-       ├── communication-patterns.md   # 模式 19-24：交流/填充层面
-       ├── extended-patterns.md        # 模式 25-42：扩展模式 + 中文标点
-       ├── severity.md                 # P0/P1/P2 严重级别
-       ├── lexicons.md                 # Tier 1/2/3 AI 高频词表
-       ├── workflow-guides.md          # URL 获取、语气校准、场景配置
-       └── scoring.md                  # 质量评分 + 示例
-   ```
-
-## 使用方法
-
-### 方式一：直接描述需求
-
-在对话中直接说：
-
-```
-帮我检查一下这段文字有没有 AI 味
+```text
+macOS/Linux: ~/.claude/skills/humanizer-zh/
+Windows:     %USERPROFILE%\.claude\skills\humanizer-zh\
 ```
 
-或者：
+## 使用方式
 
-```
-请把下面这段话改得更自然一些
-```
+直接描述你的需求即可：
 
-### 方式二：明确引用技能
+```text
+帮我检查这段文字有没有 AI 味，并改得自然一点：
 
-如果你明确想调用此技能，可以这样说：
-
-```
-使用 humanizer-zh 技能帮我处理这段文本
+[粘贴文本]
 ```
 
-## 技能说明
+也可以显式指定技能：
 
-当激活此技能时，Claude 会：
+```text
+使用 humanizer-zh 技能处理这段文本：
 
-1. **识别 AI 模式** - 扫描文本中 42 种常见的 AI 写作痕迹
-2. **重写问题片段** - 用自然的替代方案替换 AI 痕迹
-3. **保留含义** - 保持核心信息完整
-4. **维持语调** - 匹配预期的语气（正式、随意、技术等）
-5. **注入个性** - 不仅去除不良模式，还注入真实的个性
-6. **二次审计** - 初稿后再次检查残留 AI 痕迹，并输出终稿
+[粘贴文本]
+```
 
-### 覆盖的 42 种模式
+如果你有自己的写作样本，可以一起给出：
 
-| 类别 | 模式 |
-|------|------|
-| **内容层面** | 夸大象征意义、知名度强调、肤浅分析、宣传语言、模糊归因、公式化挑战章节 |
-| **语言层面** | AI 词汇、系动词回避、否定排比、三段式法则、同义词循环、虚假范围 |
-| **风格层面** | 破折号滥用、粗体滥用、内联标题列表、表情符号、弯引号 |
-| **交流层面** | 对话痕迹、截止日期免责声明、谄媚语气、填充短语、过度限定、空洞结论 |
-| **扩展层面** | 空心强化词、推理链痕迹、确认循环、过度结构化、情感平线、标签堆叠、中文标点替换等 |
+```text
+请按我的语气改写下面这段话。
+我的写作样本是：[样本]
+待处理文本是：[文本]
+```
 
-### 可选能力
+## 核心能力
 
-- **语气校准**：用户提供写作样本时，先分析样本的句长、选词、段落开头、标点习惯和过渡方式，再按样本风格改写。
-- **URL 原文获取**：用户提供公开 URL 时，可先抓取网页、GitHub raw 文件、公开文本或 PDF 内容，再进行人性化处理。
-- **分级修复**：按 P0/P1/P2 严重程度优先处理明显 AI 痕迹。
-- **词表审查**：使用 Tier 1/2/3 词表检查高频 AI 词和中文互联网式空话。
+### 42 种 AI 写作模式
 
-## 质量评分
-
-处理完成后，技能会从 5 个维度（各 10 分，总分 50）评估改写质量：
-
-| 维度 | 评估标准 |
+| 类别 | 覆盖内容 |
 |------|----------|
-| **直接性** | 直接陈述事实还是绕圈宣告？ |
-| **节奏** | 句子长度是否变化？ |
-| **信任度** | 是否尊重读者智慧？ |
-| **真实性** | 听起来像真人说话吗？ |
-| **精炼度** | 还有可删减的内容吗？ |
+| 内容层面 | 夸大象征意义、知名度强调、肤浅分析、宣传语言、模糊归因、公式化挑战章节 |
+| 语言层面 | AI 高频词、系动词回避、否定排比、三段式法则、同义词循环、虚假范围 |
+| 风格层面 | 破折号滥用、粗体滥用、内联标题列表、标题大小写、表情符号、弯引号 |
+| 交流层面 | 对话痕迹、知识截止免责声明、谄媚语气、填充短语、过度限定、空洞结论 |
+| 扩展层面 | 空心强化词、推理链痕迹、确认循环、过度结构化、情感平线、标签堆叠、中文标点替换等 |
 
-- 45-50 分：优秀，已去除 AI 痕迹
-- 35-44 分：良好，仍有改进空间
-- 低于 35 分：需要重新修订
+### 二次审计
+
+处理流程不是一次性改写，而是：
+
+1. 识别 AI 痕迹
+2. 输出初稿
+3. 自问“下面这段文字有什么明显的 AI 生成痕迹？”
+4. 修掉残留问题
+5. 输出终稿
+
+### 语气校准
+
+当用户提供写作样本时，技能会先分析：
+
+- 句子长度
+- 选词习惯
+- 段落开头方式
+- 标点偏好
+- 常用短语
+- 过渡方式
+
+然后按样本风格改写，而不是只做通用润色。
+
+### URL 原文获取
+
+当输入是公开 URL 时，技能会先抓取内容，再执行标准改写流程。支持网页、GitHub raw 文件、公开 `.txt` / `.md` 文档和部分 PDF。
+
+需要登录、受 Cloudflare 保护或无法公开访问的页面，仍需要用户直接粘贴文本。
+
+### 中文标点保留
+
+技能会避免把中文文本改成英文标点，例如：
+
+```text
+错误：这个问题很重要. 我来帮你分析: 首先, 检查配置文件;
+正确：这个问题很重要。我来帮你分析：先检查配置文件；
+```
+
+## 文件结构
+
+```text
+Humanizer-zh/
+├── SKILL.md
+├── README.md
+├── LICENSE
+└── references/
+    ├── content-patterns.md
+    ├── language-patterns.md
+    ├── style-patterns.md
+    ├── communication-patterns.md
+    ├── extended-patterns.md
+    ├── severity.md
+    ├── lexicons.md
+    ├── workflow-guides.md
+    └── scoring.md
+```
+
+`SKILL.md` 只保留核心规则、流程和参考文件索引。具体模式、词表、评分和示例放在 `references/` 中，便于 Agent 按需读取，减少上下文占用。
 
 ## 示例
 
-### 改写前（AI 味道）：
+### 输入
 
-> 新的软件更新作为公司致力于创新的证明。此外，它提供了无缝、直观和强大的用户体验——确保用户能够高效地完成目标。这不仅仅是一次更新，而是我们思考生产力方式的革命。行业专家认为这将对整个行业产生持久影响，彰显了公司在不断演变的技术格局中的关键作用。
+```text
+好问题！在当今快速发展的技术格局中，这款产品作为公司致力于创新的有力证明，提供了无缝、直观和强大的用户体验。此外，它不仅仅是一次升级，而是一次真正意义上的革命。首先, 它提升效率; 其次, 它增强协作; 最后, 它赋能团队.
+```
 
-### 改写后（人性化）：
+### 输出
 
-> 软件更新添加了批处理、键盘快捷键和离线模式。来自测试用户的早期反馈是积极的，大多数报告任务完成速度更快。
+```text
+这次升级主要改了三件事：页面加载更快，协作入口更清楚，后台批量处理少点等待。团队不用重新学一套流程，原来的操作路径基本还在。
 
-## 相关项目
+真正有用的是它把几个重复步骤合并了。以前要来回点四五次，现在一次就能完成。省下来的时间不算夸张，但每天都用的话，差别能感觉到。
+```
 
-- [blader/humanizer](https://github.com/blader/humanizer) - 原版 Humanizer（英文）
-- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop) - 参考的实用工具
-- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing) - 扩展模式与词表参考
-- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) - 理论基础
+## 质量评分
 
-## 兼容的 AI 编码助手
+改写完成后，可从 5 个维度打分，每项 10 分，总分 50 分：
 
-这个技能兼容以下工具：
+| 维度 | 检查点 |
+|------|--------|
+| 直接性 | 是否直接陈述事实，还是绕圈宣告 |
+| 节奏 | 句子长度是否有变化 |
+| 信任度 | 是否尊重读者，不做过度解释 |
+| 真实性 | 是否像真人表达 |
+| 精炼度 | 是否还有可删减内容 |
 
-- [Claude Code](https://claude.com/product/claude-code) - Anthropic 官方 CLI
-- [AdaL](https://sylph.ai/adal) - 自进化 AI 编码助手，支持 Agent Skills 标准和 MCP（[文档](https://docs.sylph.ai) | [GitHub](https://github.com/SylphAI-Inc/adal-cli)）
+评分参考：
 
-## 许可证
+- 45-50：优秀，基本去除 AI 痕迹
+- 35-44：可用，但还有明显优化空间
+- 低于 35：需要重新修订
+
+## 合并来源
+
+本仓库参考并合并了以下项目和资料：
+
+- [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)
+- [blader/humanizer](https://github.com/blader/humanizer)
+- [hardikpandya/stop-slop](https://github.com/hardikpandya/stop-slop)
+- [conorbronsdon/avoid-ai-writing](https://github.com/conorbronsdon/avoid-ai-writing)
+- [Wikipedia: Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing)
+
+## 兼容工具
+
+- [Claude Code](https://claude.com/product/claude-code)
+- [AdaL](https://sylph.ai/adal)
+- 其他支持 Agent Skills / SKILL.md 的工具
+
+## 验证
+
+已通过以下检查：
+
+- `skills add --list` 能识别 `humanizer-zh`
+- `skills use` 能加载 `SKILL.md` 和 supporting files
+- `SKILL.md` frontmatter 可解析
+- `references/` 文件路径完整
+- 模式 1-42 均存在
+- 无 Git 冲突标记
+
+## 许可
 
 MIT License
